@@ -21,3 +21,15 @@ function getCart(){
 function saveCart(cart){
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
 }
+
+function addToCart(productId){
+    const cart = getCart();
+    const item = cart.find((cartItem) => cartItem.productId === productId);
+
+    if (item){
+        item.count = item.count + 1;
+    }
+    else{
+        cart.push({productId: productId, count: 1})
+    }
+}
