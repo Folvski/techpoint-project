@@ -5,7 +5,7 @@ function getProducts() {
   .then((response) => {
     return response.json()
   })
-  
+
   .catch((error) => {
     console.error(error);
     return [];
