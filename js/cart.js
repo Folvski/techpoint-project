@@ -20,16 +20,35 @@ function getCart(){
 
 function saveCart(cart){
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    updateCartCount();
 }
 
 function addToCart(productId){
     const cart = getCart();
     const item = cart.find((cartItem) => cartItem.productId === productId);
-
+    
     if (item){
         item.count = item.count + 1;
     }
-    else{
-        cart.push({productId: productId, count: 1})
+    else {
+        cart.push({productId: productId, count: 1});
     }
+    saveCart(cart)
 }
+
+function getCartCount(){
+    const cart = getCart();
+    let total = 0;
+
+    for (const item of cart){
+        total = total + item.count
+    }
+    return total;
+}
+
+function updateCartCount(){
+    const counter = document.querySelector("#cart-count");
+    if (!counter) return;
+    counter.textContent = getCartCount();
+}
+updateCartCount();
