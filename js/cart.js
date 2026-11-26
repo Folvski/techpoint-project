@@ -52,3 +52,26 @@ function updateCartCount(){
     counter.textContent = getCartCount();
 }
 updateCartCount();
+
+function clearCart(){
+    saveCart([]);
+}
+
+function removeFromCart(productId){
+    const cart = getCart();
+    const newCart = cart.filter((item) => item.productId !== productId);
+    saveCart(newCart);
+}
+
+function changeCount(productId, delta) {
+    const cart = getCart();
+    const item = cart.find((cartItem) => cartItem.productId === productId);
+    if (!item) return;
+    item.count = item.count + delta;
+    
+    if (item.count <= 0) {
+    removeFromCart(productId);
+    return;
+    } 
+  saveCart(cart);
+}
