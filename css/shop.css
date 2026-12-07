@@ -119,18 +119,6 @@
    color: #ffffff;
 }
 
-.cart-item-count{
-   display: flex;
-   align-items: center;
-   gap: 10px;
-}
-.btn-count{
-   width: 32px;
-   height: 32px;
-   padding: 0;
-   border-radius: 8px;
-}
-
 .catalog-link{
    color: rgb(27, 0, 102);
    text-decoration: underline;
