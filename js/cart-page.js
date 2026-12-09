@@ -3,9 +3,15 @@ function createCartItem(product, count) {
   item.className = "cart-item";
 
   item.innerHTML = `
-    <div class="cart-item-img"><img src="${product.image}" alt="${product.name}"></div>
-    <span class="cart-item-name">${product.name}</span>
-    <span class="cart-item-count">${count} шт.</span>
+    <div class="cart-item-img">
+      <a href="product.html?id=${product.id}"><img src="${product.image}" alt="${product.name}"></a>
+    </div>
+    <a href="product.html?id=${product.id}" class="cart-item-name">${product.name}</a>
+    <div class = "cart-item-counter">
+      <button class = "btn btn-minus">-</button>
+      <span class = "cart-item-count">${count} шт.</span>
+      <button class ="btn btn-plus">+</button>
+      </div>
     <span class="cart-item-price">${formatPrice(product.price * count)}</span>
     <button class="btn btn-delete">Удалить</button>
   `;
@@ -14,7 +20,14 @@ function createCartItem(product, count) {
     removeFromCart(product.id);
     renderCart();
   });
-
+  item.querySelector(".btn-minus").addEventListener("click", () => {
+    changeCount(product.id, -1);
+    renderCart();
+  })
+  item.querySelector(".btn-plus").addEventListener("click", () => {
+    changeCount(product.id, 1);
+    renderCart();
+  });
   return item;
 }
 

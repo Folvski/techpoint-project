@@ -22,6 +22,21 @@ function addToCart(productId) {
   saveCart(cart);
 }
 
+function changeCount(productId, delta){
+  const cart = getCart();
+  const item = cart.find((cartItem) => cartItem.productId === productId)
+
+item.count = item.count + delta;
+
+if(item.count <= 0){
+  removeFromCart(productID);
+  return;
+}
+
+saveCart(cart);
+}
+
+
 function removeFromCart(productId) {
   const cart = getCart().filter((item) => item.productId !== productId);
   saveCart(cart);
