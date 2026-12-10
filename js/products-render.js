@@ -4,7 +4,7 @@ function createProductCard(product){
 
     let imageHtml = "Фото товара";
     if (product.image){
-        imageHtml = `<img src = "${product.image}" alt =${product.name} onerror="this.parentNode.textContent = 'Фото товара'">`;
+        imageHtml = `<img src = "${product.image}" alt = "${product.name}" onerror="this.parentNode.textContent = 'Фото товара'">`;
     }
 
     card.innerHTML = `
@@ -28,8 +28,7 @@ function renderProducts(containerSelector,products){
         container.innerHTML = "<p>Ничего не найдено.</p>";
         return;
     }
-
-    //container.appendChild(...) вставляет готовую карточку в конец контейнера
+    
     products.forEach(product => {
         container.appendChild(createProductCard(product));
     });

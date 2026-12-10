@@ -34,6 +34,11 @@ function renderProduct(product){
       <button class="btn" data-id="${product.id}">Добавить в корзину</button>
     </div>
   `;
+
+    const addButton = wrap.querySelector("button");
+    addButton.addEventListener("click", () => {
+        addToCart(product.id);
+    });
 }
 
 getProductById(id)
