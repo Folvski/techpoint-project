@@ -1,3 +1,5 @@
+const { response } = require("express");
+
 const USERS_KEY = "techpoint_users";
 const CURRENT_USER_KEY = "techpoint_current_user";
 function getUsers() {
@@ -8,24 +10,13 @@ function saveUsers(users) {
   localStorage.setItem(USERS_KEY, JSON.stringify(users));
 }
 
-function registerUser(name, email, password) {
-  const users = getUsers();
-  const exists = users.find((user) => user.email === email);
-
-  if (exists) {
-    return false;
-  }
-
-  users.push({
-    id: Date.now(),
-    name: name,
-    email: email,
-    password: password,
-    registeredAt: new Date().toISOString(),
-    lastLogin: null,
+async function registerUser(name, email, password) {
+  const responce = await fetch("/api/register",{
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email, password }),
   });
-  saveUsers(users);
-  return true;
+  return response.ok;
 }
 
 function loginUser(email, password) {

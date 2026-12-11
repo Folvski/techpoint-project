@@ -20,4 +20,19 @@ app.get("/api/products", async (req, res) => {
   res.json(products);
 });
 
+app.post("/api/register", async (req, res) => {
+    const { name, email, password } = req.body;
+    if (!name || !email || !password) return res.sendStatus(400);
+
+    const hash = await bcrypt.hash(password, 10);
+    try{
+        await db.query("INSERT INTO users (name, email, password) VALUES (?, ?, ?)", [name, email, hash]);
+        res.sendStatus(201);
+    }
+    catch (error){
+        if (error.code === "ER_DUP_ENTRY") return res.sendStatus(409);
+        throw error;
+    }
+});
+
 app.listen(3000, () => console.log("Сайт: http://localhost:3000"));
