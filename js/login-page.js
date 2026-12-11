@@ -1,10 +1,10 @@
-document.querySelector("#login-form").addEventListener("submit", (event) => {
+document.querySelector("#login-form").addEventListener("submit",async (event) => {
   event.preventDefault();
 
   const email = document.querySelector("#login-email").value.trim();
   const password = document.querySelector("#login-password").value;
 
-  const ok = loginUser(email, password);
+  const ok = await loginUser(email, password);
   if (!ok) {
     document.querySelector("#login-error").textContent = "неверный email или пароль";
     return;}

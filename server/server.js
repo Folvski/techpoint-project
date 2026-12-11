@@ -35,4 +35,17 @@ app.post("/api/register", async (req, res) => {
     }
 });
 
+app.post("/api/login", async (req, res) => {
+  const { email, password } = req.body;
+  const [rows] = await db.query("SELECT * FROM users WHERE email = ?", [email]);
+  const user = rows[0];
+
+  if (!user || !(await bcrypt.compare(password || "", user.password))) {
+    return res.sendStatus(401);
+  }
+
+  await db.query("UPDATE users SET lastLogin = NOW() WHERE id = ?", [user.id]);
+  res.json({ id: user.id, name: user.name, email: user.email });
+});
+
 app.listen(3000, () => console.log("Сайт: http://localhost:3000"));
