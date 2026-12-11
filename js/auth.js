@@ -1,44 +1,24 @@
-const USERS_KEY = "techpoint_users";
-const CURRENT_USER_KEY = "techpoint_current_user";
-function getUsers() {
-  return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
-}
-
-function saveUsers(users) {
-  localStorage.setItem(USERS_KEY, JSON.stringify(users));
-}
-
-function registerUser(name, email, password) {
-  const users = getUsers();
-  const exists = users.find((user) => user.email === email);
-
-  if (exists) {
-    return false;
-  }
-
-  users.push({
-    id: Date.now(),
-    name: name,
-    email: email,
-    password: password,
-    registeredAt: new Date().toISOString(),
-    lastLogin: null,
+async function registerUser(name, email, password) {
+  const responce = await fetch("/api/register",{
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email, password }),
   });
-  saveUsers(users);
-  return true;
+  return responce.ok;
 }
 
-function loginUser(email, password) {
-  const users = getUsers();
-  const user = users.find((u) => u.email === email && u.password === password);
+const CURRENT_USER_KEY = "techpoint_user";
 
-  if (!user) {
+async function loginUser(email, password) {
+  const responce = await fetch("/api/login",{
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+  if (!responce.ok) {
     return false;
   }
-
-  user.lastLogin = new Date().toISOString();
-  saveUsers(users);
-  localStorage.setItem(CURRENT_USER_KEY, user.id);
+  localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(await responce.json()));
   return true;
 }
 
@@ -47,8 +27,7 @@ function logoutUser() {
 }
 
 function getCurrentUser() {
-  const id = Number(localStorage.getItem(CURRENT_USER_KEY));
-  return getUsers().find((user) => user.id === id);
+  return JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
 }
 
 
@@ -57,8 +36,13 @@ function updateAuthLink() {
   const user = getCurrentUser();
 
   if (user) {
-    link.textContent = "Аккаунт";
-    link.href = "account.html";
+    link.textContent = "Выйти (" + user.name + ")";
+    link.href = "#";
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      logoutUser();
+      location.reload();
+      });
   }
 }
 

@@ -1,4 +1,4 @@
-const PRODUCTS_URL = "data/products.json";
+const PRODUCTS_URL = "/api/products";
 
 function getProducts() {
   return fetch(PRODUCTS_URL)
