@@ -5,4 +5,5 @@ module.exports = mysql.createPool({
   user: "root",
   password: "",
   database: "techpoint",
+  decimalNumbers: true,
 });
