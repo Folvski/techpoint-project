@@ -29,7 +29,7 @@ function changeCount(productId, delta){
 item.count = item.count + delta;
 
 if(item.count <= 0){
-  removeFromCart(productID);
+  removeFromCart(productId);
   return;
 }
 

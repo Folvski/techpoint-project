@@ -4,7 +4,7 @@
     "name": "Ноутбук ASUS VivoBook 15",
     "category": "Ноутбуки",
     "image": "img/products/laptop1.png",
-    "price": 18900000000000.00,
+    "price": 1890.00,
     "rating": 4.5,
     "description": "Универсальный ноутбук для учебы и работы"
 },
@@ -13,7 +13,7 @@
     "name": "Ноутбук Lenovo IdeaPad 3",
     "category": "Ноутбуки",
     "image": "img/products/laptop2.png",
-    "price": 1590.6,
+    "price": 1590.60,
     "rating": 4.3,
     "description": "Доступный ноутбук с хорошей производительностью"
 },
@@ -22,7 +22,7 @@
     "name": "Ноутбук Apple MacBook Air",
     "category": "Ноутбуки",
     "image": "img/products/laptop3.png",
-    "price": 3690,
+    "price": 3690.00,
     "rating": 5.0,
     "description": "Современный и мощный ноутбук для работы"
 },
@@ -31,7 +31,7 @@
     "name": "Ноутбук Dell XPS 13",
     "category": "Ноутбуки",
     "image": "img/products/laptop4.png",
-    "price": 3290.5,
+    "price": 3290.50,
     "rating": 4.8,
     "description": "Премиальный ультрабук с ярким дисплеем"
 },
@@ -40,7 +40,7 @@
     "name": "Смартфон Samsung Galaxy S24",
     "category": "Смартфоны",
     "image": "img/products/smartphone1.png",
-    "price": 2890,
+    "price": 2890.90,
     "rating": 4.8,
     "description": "Флагманский смартфон с отличной камерой"
 },
@@ -49,7 +49,7 @@
     "name": "Смартфон iPhone 15 Pro",
     "category": "Смартфоны",
     "image": "img/products/smartphone2.png",
-    "price": 3490,
+    "price": 3490.00,
     "rating": 4.9,
     "description": "Премиальный смартфон от Apple"
 },
@@ -58,7 +58,7 @@
     "name": "Смартфон Xiaomi Redmi Note 13",
     "category": "Смартфоны",
     "image": "img/products/smartphone3.png",
-    "price": 890,
+    "price": 890.90,
     "rating": 4.5,
     "description": "Доступный смартфон с хорошими характеристиками"
 },
@@ -67,7 +67,7 @@
     "name": "Смартфон Google Pixel 8",
     "category": "Смартфоны",
     "image": "img/products/smartphone4.png",
-    "price": 2490.9,
+    "price": 2490.00,
     "rating": 4.7,
     "description": "Смартфон с чистым Android и лучшей камерой"
 },
@@ -76,7 +76,7 @@
     "name": "Планшет iPad Air",
     "category": "Планшеты",
     "image": "img/products/tablet1.png",
-    "price": 2190,
+    "price": 2190.10,
     "rating": 4.8,
     "description": "Легкий и мощный планшет для работы и развлечений"
 },
@@ -85,7 +85,7 @@
     "name": "Планшет Samsung Galaxy Tab S9",
     "category": "Планшеты",
     "image": "img/products/tablet2.png",
-    "price": 1990,
+    "price": 1990.20,
     "rating": 4.6,
     "description": "Планшет с ярким AMOLED дисплеем"
 },
@@ -94,7 +94,7 @@
     "name": "Планшет Xiaomi Pad 6",
     "category": "Планшеты",
     "image": "img/products/tablet3.png",
-    "price": 1290,
+    "price": 1290.50,
     "rating": 4.4,
     "description": "Планшет с отличным соотношением цены и качества"
 },
@@ -103,7 +103,7 @@
     "name": "Планшет Lenovo Tab P12",
     "category": "Планшеты",
     "image": "img/products/tablet4.png",
-    "price": 1490.7,
+    "price": 1490.00,
     "rating": 4.3,
     "description": "Большой планшет для мультимедиа и учебы"
 },
@@ -112,7 +112,7 @@
     "name": "Компьютер iMac 24",
     "category": "Компьютеры",
     "image": "img/products/computer1.png",
-    "price": 4990,
+    "price": 4990.90,
     "rating": 4.9,
     "description": "Моноблок Apple с ярким Retina дисплеем"
 },
@@ -121,7 +121,7 @@
     "name": "Компьютер HP Pavilion",
     "category": "Компьютеры",
     "image": "img/products/computer2.png",
-    "price": 2790,
+    "price": 2790.90,
     "rating": 4.5,
     "description": "Надежный настольный компьютер для дома и офиса"
 },
@@ -130,7 +130,7 @@
     "name": "Компьютер Dell XPS Desktop",
     "category": "Компьютеры",
     "image": "img/products/computer3.png",
-    "price": 3590.2,
+    "price": 3590.20,
     "rating": 4.7,
     "description": "Мощный компьютер для профессиональных задач"
 },
@@ -139,7 +139,7 @@
     "name": "Компьютер Lenovo IdeaCentre",
     "category": "Компьютеры",
     "image": "img/products/computer4.png",
-    "price": 2290.8,
+    "price": 2290.80,
     "rating": 4.4,
     "description": "Компактный компьютер с хорошей производительностью"
 }

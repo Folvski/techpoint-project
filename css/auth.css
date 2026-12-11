@@ -1,0 +1,25 @@
+.auth {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0;
+}
+.auth-form input {
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+}
+.auth-error {
+  color: #d00;
+  min-height: 1em;
+}
+.auth a {
+  color: rgb(27, 0, 102);
+  text-decoration: underline;
+}
